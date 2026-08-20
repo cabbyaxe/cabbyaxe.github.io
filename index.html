@@ -12,30 +12,62 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  body { margin:0; background:#f5f0e6; color:#2b211c; -webkit-font-smoothing:antialiased; }
+  *, *::before, *::after { box-sizing:border-box; }
+  body { margin:0; background:#f5f0e6; color:#2b211c; -webkit-font-smoothing:antialiased; overflow-x:hidden; -webkit-text-size-adjust:100%; }
   a { color:#8f3a2e; text-decoration:none; }
   a:hover { color:#6d2a20; }
   ::selection { background:#e7d9be; }
   html { scroll-behavior:smooth; }
   input, textarea, select, button { font-family:inherit; }
-  @media (max-width: 760px) {
-    .iss-header { flex-direction:column !important; align-items:flex-start !important; gap:14px !important; }
-    .iss-nav { flex-direction:column !important; align-items:flex-start !important; width:100%; gap:12px !important; font-size:11px !important; }
-    .iss-hero { grid-template-columns:1fr !important; gap:32px !important; align-items:start !important; }
-    .iss-timeline-grid { grid-template-columns:1fr !important; gap:28px !important; }
-    .iss-rail { position:static !important; top:auto !important; padding-top:0 !important; margin-bottom:4px; }
-    .iss-rail-list { flex-direction:row !important; overflow-x:auto; gap:16px !important; padding-bottom:10px; -webkit-overflow-scrolling:touch; }
-    .iss-rail-list > a { border-left:0 !important; border-bottom:2px solid #ddd2bd; padding:0 0 8px 0 !important; flex:0 0 auto; }
-    .iss-article { grid-template-columns:1fr !important; gap:18px !important; }
-    .iss-article > div:first-child { aspect-ratio:16/9 !important; }
-    .iss-record-row { grid-template-columns:1fr !important; gap:3px !important; padding:12px 0 !important; }
-    .iss-submit-grid { grid-template-columns:1fr !important; }
-    .iss-form-grid { grid-template-columns:1fr !important; }
-    .iss-about-grid { grid-template-columns:1fr !important; gap:36px !important; }
-    .iss-about-contacts { grid-template-columns:1fr 1fr !important; gap:22px 20px !important; }
+  @media (max-width: 860px) {
+    .iss-header { flex-direction:column !important; align-items:stretch !important; gap:0 !important; padding:0 !important; }
+    .iss-brand { padding:11px 20px 10px !important; }
+    .iss-est { display:none !important; }
+    .iss-nav { width:auto; max-width:100%; gap:0 20px !important; font-size:10px !important; overflow-x:auto; flex-wrap:nowrap !important; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:0 20px !important; border-top:1px solid #e5dcc9; }
+    .iss-nav::-webkit-scrollbar { display:none; }
+    .iss-nav > a { flex:0 0 auto; min-height:44px; display:flex; align-items:center; white-space:nowrap; }
+
+    .iss-hero { grid-template-columns:1fr !important; gap:30px !important; align-items:start !important; padding-top:38px !important; padding-bottom:34px !important; }
+    .iss-hero-lede { font-size:17px !important; }
+
+    .iss-timeline-grid { grid-template-columns:minmax(0,1fr) !important; gap:0 !important; }
+    .iss-timeline-grid > * , .iss-article > * { min-width:0; }
+    .iss-article { grid-template-columns:minmax(0,1fr) !important; }
+    .iss-rail { position:static !important; top:auto !important; padding-top:26px !important; }
+    .iss-rail-list { flex-direction:row !important; overflow-x:auto; gap:8px !important; scrollbar-width:none; -webkit-overflow-scrolling:touch; margin:0 -20px; padding:0 20px 4px; }
+    .iss-rail-list::-webkit-scrollbar { display:none; }
+    .iss-rail-list > a { flex:0 0 auto; border-left:0 !important; border:1px solid #ddd2bd; background:#faf6ee; padding:9px 13px !important; min-height:44px; justify-content:center; white-space:nowrap; }
+    .iss-verse-toggle-wrap { margin-top:18px !important; }
+    .iss-verse-toggle-wrap button { padding:12px 0 !important; min-height:44px; }
+    .iss-plate span { font-size:10px !important; }
+
+    .iss-era { padding:32px 0 !important; scroll-margin-top:96px !important; }
+    .iss-era-blurb { font-size:17.5px !important; margin-bottom:30px !important; }
+    .iss-samplers { gap:34px !important; }
+    .iss-article { grid-template-columns:1fr !important; gap:16px !important; }
+    .iss-plate { aspect-ratio:4/5 !important; width:min(228px,60%); padding:16px !important; }
+    .iss-title { font-size:25px !important; }
+    .iss-byline { font-size:17px !important; }
+    .iss-story { font-size:16.5px !important; }
+    .iss-toggle { border:1px solid #d8c9ac !important; border-bottom-width:1px !important; padding:12px 15px !important; min-height:44px; display:inline-flex; align-items:center; background:#faf6ee !important; }
+    .iss-record-row { grid-template-columns:1fr !important; gap:2px !important; padding:11px 0 !important; }
+
+    .iss-care-lede { font-size:19px !important; margin-bottom:34px !important; }
+    .iss-care-grid { grid-template-columns:1fr !important; gap:28px !important; }
+
+    .iss-submit-grid { grid-template-columns:1fr !important; gap:32px !important; }
+    .iss-form-grid { grid-template-columns:1fr !important; gap:16px !important; }
+    .iss-submit-row { flex-direction:column !important; align-items:stretch !important; gap:14px !important; }
+    .iss-submit-row > button { width:100%; min-height:50px; }
+    .iss-submit-note { max-width:none !important; order:2; }
+
+    .iss-about-grid { grid-template-columns:1fr !important; gap:34px !important; }
+    .iss-about-contacts { grid-template-columns:1fr 1fr !important; gap:24px 20px !important; }
+    .iss-footer { flex-direction:column !important; gap:7px !important; line-height:1.6; }
   }
-  @media (max-width: 480px) {
+  @media (max-width: 460px) {
     .iss-about-contacts { grid-template-columns:1fr !important; }
+    .iss-plate { width:100%; }
   }
 </style>
 </helmet>
@@ -43,8 +75,8 @@
 <div style="font-family:'EB Garamond',Georgia,serif; background:#f5f0e6; color:#2b211c">
 
   <header class="iss-header" style="display:flex; align-items:baseline; justify-content:space-between; gap:16px 32px; padding:16px clamp(20px,5vw,56px); border-bottom:1px solid #ddd2bd; background:rgba(245,240,230,.94); backdrop-filter:blur(6px); position:sticky; top:0; z-index:30">
-    <div style="display:flex; align-items:baseline; gap:14px">
-      <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:#8f3a2e">Est. 2026</span>
+    <div class="iss-brand" style="display:flex; align-items:baseline; gap:14px">
+      <span class="iss-est" style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:#8f3a2e">Est. 2026</span>
       <span style="font-size:clamp(17px,4vw,21px)">The Indiana Sampler Survey</span>
     </div>
     <nav class="iss-nav" style="display:flex; gap:10px 26px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.13em; text-transform:uppercase">
@@ -59,7 +91,7 @@
     <div>
       <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#8f3a2e; margin:0 0 26px">Needlework made in Indiana &middot; 1818 to 1912</p>
       <h1 style="font-size:clamp(36px,7vw,74px); line-height:1.04; font-weight:500; margin:0 0 26px; letter-spacing:-.015em; text-wrap:pretty">Girls with needles kept the state's first archive.</h1>
-      <p style="font-size:clamp(17px,2.4vw,21px); line-height:1.52; max-width:46ch; color:#4a3c34; margin:0; text-wrap:pretty">Long before Indiana had county historians, it had schoolgirls counting threads by window light. Every sampler they finished is a dated, signed, and stubbornly durable record of a place. We find them, photograph them, and write down where they live now &mdash; one decade at a time.</p>
+      <p class="iss-hero-lede" style="font-size:clamp(17px,2.4vw,21px); line-height:1.52; max-width:46ch; color:#4a3c34; margin:0; text-wrap:pretty">Long before Indiana had county historians, it had schoolgirls counting threads by window light. Every sampler they finished is a dated, signed, and stubbornly durable record of a place. We find them, photograph them, and write down where they live now &mdash; one decade at a time.</p>
     </div>
     <div style="border-top:2px solid #2b211c; padding-top:16px">
       <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #ddd2bd"><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#5c4d44">Pieces catalogued</span><span style="font-size:19px">248</span></div>
@@ -82,24 +114,24 @@
           </a>
         </sc-for>
       </div>
-      <div style="margin-top:24px; border-top:1px solid #ddd2bd; padding-top:16px">
+      <div class="iss-verse-toggle-wrap" style="margin-top:24px; border-top:1px solid #ddd2bd; padding-top:16px">
         <button onClick="{{ toggleVerses }}" style="{{ verseBtnStyle }}">{{ verseBtnLabel }}</button>
       </div>
     </aside>
 
     <div>
       <sc-for list="{{ eras }}" as="era" hint-placeholder-count="6">
-        <div id="{{ era.id }}" style="padding:44px 0; border-top:1px solid #ddd2bd; scroll-margin-top:110px">
+        <div id="{{ era.id }}" class="iss-era" style="padding:44px 0; border-top:1px solid #ddd2bd; scroll-margin-top:110px">
           <div style="display:flex; align-items:baseline; gap:20px; flex-wrap:wrap; margin-bottom:14px">
             <h2 style="font-size:clamp(28px,5vw,44px); font-weight:500; margin:0; letter-spacing:-.015em">{{ era.years }}</h2>
             <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#8f3a2e">{{ era.tag }}</span>
           </div>
-          <p style="font-size:20px; line-height:1.55; max-width:66ch; color:#4a3c34; margin:0 0 40px; text-wrap:pretty">{{ era.blurb }}</p>
+          <p class="iss-era-blurb" style="font-size:20px; line-height:1.55; max-width:66ch; color:#4a3c34; margin:0 0 40px; text-wrap:pretty">{{ era.blurb }}</p>
 
-          <div style="display:flex; flex-direction:column; gap:38px">
+          <div class="iss-samplers" style="display:flex; flex-direction:column; gap:38px">
             <sc-for list="{{ era.samplers }}" as="s" hint-placeholder-count="2">
               <article class="iss-article" style="display:grid; grid-template-columns:246px 1fr; gap:34px; align-items:start">
-                <div style="{{ s.plateStyle }}">
+                <div class="iss-plate" style="{{ s.plateStyle }}">
                   <div style="position:absolute; inset:13px; border:1px solid rgba(43,33,28,.13)"></div>
                   <span style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:#8a7a6d; background:#f5f0e6; padding:5px 8px; position:relative; text-align:center">{{ s.plateLabel }}</span>
                 </div>
@@ -108,15 +140,15 @@
                     <span>{{ s.accession }}</span>
                     <span style="color:#7a6a60">{{ s.place }}</span>
                   </div>
-                  <h3 style="font-size:29px; font-weight:500; margin:0 0 3px; letter-spacing:-.012em">{{ s.title }}</h3>
-                  <p style="margin:0 0 14px; font-size:18px; color:#5c4d44; font-style:italic">{{ s.byline }}</p>
-                  <p style="margin:0 0 16px; font-size:17px; line-height:1.62; max-width:62ch; color:#4a3c34; text-wrap:pretty">{{ s.story }}</p>
+                  <h3 class="iss-title" style="font-size:29px; font-weight:500; margin:0 0 3px; letter-spacing:-.012em">{{ s.title }}</h3>
+                  <p class="iss-byline" style="margin:0 0 14px; font-size:18px; color:#5c4d44; font-style:italic">{{ s.byline }}</p>
+                  <p class="iss-story" style="margin:0 0 16px; font-size:17px; line-height:1.62; max-width:62ch; color:#4a3c34; text-wrap:pretty">{{ s.story }}</p>
 
                   <sc-if value="{{ showVerses }}" hint-placeholder-val="{{ false }}">
                     <blockquote style="margin:0 0 16px; padding-left:16px; border-left:2px solid #d8c9ac; font-size:17px; line-height:1.6; color:#6b5b50; font-style:italic; max-width:52ch">{{ s.verse }}</blockquote>
                   </sc-if>
 
-                  <button onClick="{{ s.onToggle }}" style="{{ s.toggleStyle }}">{{ s.toggleLabel }}</button>
+                  <button class="iss-toggle" onClick="{{ s.onToggle }}" style="{{ s.toggleStyle }}">{{ s.toggleLabel }}</button>
 
                   <sc-if value="{{ s.open }}" hint-placeholder-val="{{ false }}">
                     <div style="margin-top:18px; border-top:1px solid #ddd2bd; max-width:640px">
@@ -139,8 +171,8 @@
 
   <section id="care" style="padding:clamp(44px,8vw,76px) clamp(20px,5vw,56px); border-top:1px solid #ddd2bd; background:#efe8da">
     <h2 style="font-size:14px; font-family:'IBM Plex Mono',monospace; font-weight:500; letter-spacing:.16em; text-transform:uppercase; margin:0 0 12px; color:#8f3a2e">Caring for a sampler</h2>
-    <p style="margin:0 0 46px; font-size:22px; max-width:58ch; line-height:1.45; color:#3a2e27; text-wrap:pretty">Most of the damage we see was done by someone trying to help. Four things worth knowing before you touch anything.</p>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:38px">
+    <p class="iss-care-lede" style="margin:0 0 46px; font-size:22px; max-width:58ch; line-height:1.45; color:#3a2e27; text-wrap:pretty">Most of the damage we see was done by someone trying to help. Four things worth knowing before you touch anything.</p>
+    <div class="iss-care-grid" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:38px">
       <div style="border-top:2px solid #2b211c; padding-top:16px">
         <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#8f3a2e; letter-spacing:.12em">01</span>
         <h3 style="font-size:23px; font-weight:500; margin:8px 0 9px">Get it out of the sun</h3>
@@ -202,8 +234,8 @@
             <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#7a6a60">What the family says about it</span>
             <textarea value="{{ f_story }}" onChange="{{ onStory }}" rows="4" placeholder="Hung in my grandmother's hallway in Delphi. She said it came from her mother's side, who farmed near Pittsburg." style="{{ textareaStyle }}"></textarea>
           </label>
-          <div style="grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:6px">
-            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; line-height:1.7; color:#8a7a6d; max-width:42ch">No photographs needed yet &mdash; we bring the camera and the color card.</span>
+          <div class="iss-submit-row" style="grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:6px">
+            <span class="iss-submit-note" style="font-family:'IBM Plex Mono',monospace; font-size:10px; line-height:1.7; color:#8a7a6d; max-width:42ch">No photographs needed yet &mdash; we bring the camera and the color card.</span>
             <button onClick="{{ onSubmit }}" style="{{ submitBtnStyle }}">Send to the Survey</button>
           </div>
         </div>
@@ -240,7 +272,7 @@
     </div>
   </section>
 
-  <footer style="display:flex; justify-content:space-between; gap:10px 32px; flex-wrap:wrap; padding:18px clamp(20px,5vw,56px); background:#2b211c; border-top:1px solid #4b3d34; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#8f7a6d">
+  <footer class="iss-footer" style="display:flex; justify-content:space-between; gap:10px 32px; flex-wrap:wrap; padding:18px clamp(20px,5vw,56px); background:#2b211c; border-top:1px solid #4b3d34; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#8f7a6d">
     <span>Records and photographs are provisional placeholder content</span>
     <span>Volunteer-maintained since 2026</span>
   </footer>
