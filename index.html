@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#f5f0e6; color:#2b211c; -webkit-font-smoothing:antialiased; }
+  a { color:#8f3a2e; text-decoration:none; }
+  a:hover { color:#6d2a20; }
+  ::selection { background:#e7d9be; }
+  html { scroll-behavior:smooth; }
+  input, textarea, select, button { font-family:inherit; }
+  @media (max-width: 760px) {
+    .iss-header { flex-direction:column !important; align-items:flex-start !important; gap:14px !important; }
+    .iss-nav { flex-direction:column !important; align-items:flex-start !important; width:100%; gap:12px !important; font-size:11px !important; }
+    .iss-hero { grid-template-columns:1fr !important; gap:32px !important; align-items:start !important; }
+    .iss-timeline-grid { grid-template-columns:1fr !important; gap:28px !important; }
+    .iss-rail { position:static !important; top:auto !important; padding-top:0 !important; margin-bottom:4px; }
+    .iss-rail-list { flex-direction:row !important; overflow-x:auto; gap:16px !important; padding-bottom:10px; -webkit-overflow-scrolling:touch; }
+    .iss-rail-list > a { border-left:0 !important; border-bottom:2px solid #ddd2bd; padding:0 0 8px 0 !important; flex:0 0 auto; }
+    .iss-article { grid-template-columns:1fr !important; gap:18px !important; }
+    .iss-article > div:first-child { aspect-ratio:16/9 !important; }
+    .iss-record-row { grid-template-columns:1fr !important; gap:3px !important; padding:12px 0 !important; }
+    .iss-submit-grid { grid-template-columns:1fr !important; }
+    .iss-form-grid { grid-template-columns:1fr !important; }
+    .iss-about-grid { grid-template-columns:1fr !important; gap:36px !important; }
+    .iss-about-contacts { grid-template-columns:1fr 1fr !important; gap:22px 20px !important; }
+  }
+  @media (max-width: 480px) {
+    .iss-about-contacts { grid-template-columns:1fr !important; }
+  }
+</style>
+</helmet>
+
+<div style="font-family:'EB Garamond',Georgia,serif; background:#f5f0e6; color:#2b211c">
+
+  <header class="iss-header" style="display:flex; align-items:baseline; justify-content:space-between; gap:16px 32px; padding:16px clamp(20px,5vw,56px); border-bottom:1px solid #ddd2bd; background:rgba(245,240,230,.94); backdrop-filter:blur(6px); position:sticky; top:0; z-index:30">
+    <div style="display:flex; align-items:baseline; gap:14px">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:#8f3a2e">Est. 2026</span>
+      <span style="font-size:clamp(17px,4vw,21px)">The Indiana Sampler Survey</span>
+    </div>
+    <nav class="iss-nav" style="display:flex; gap:10px 26px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.13em; text-transform:uppercase">
+      <a href="#timeline" style="color:#5c4d44" style-hover="color:#8f3a2e">Timeline</a>
+      <a href="#care" style="color:#5c4d44" style-hover="color:#8f3a2e">Caring for a sampler</a>
+      <a href="#submit" style="color:#5c4d44" style-hover="color:#8f3a2e">Submit a piece</a>
+      <a href="#about" style="color:#5c4d44" style-hover="color:#8f3a2e">About us</a>
+    </nav>
+  </header>
+
+  <section class="iss-hero" style="display:grid; grid-template-columns:1.1fr .9fr; gap:72px; align-items:end; padding:clamp(48px,9vw,92px) clamp(20px,5vw,56px) clamp(40px,7vw,68px); border-bottom:1px solid #ddd2bd">
+    <div>
+      <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:#8f3a2e; margin:0 0 26px">Needlework made in Indiana &middot; 1818 to 1912</p>
+      <h1 style="font-size:clamp(36px,7vw,74px); line-height:1.04; font-weight:500; margin:0 0 26px; letter-spacing:-.015em; text-wrap:pretty">Girls with needles kept the state's first archive.</h1>
+      <p style="font-size:clamp(17px,2.4vw,21px); line-height:1.52; max-width:46ch; color:#4a3c34; margin:0; text-wrap:pretty">Long before Indiana had county historians, it had schoolgirls counting threads by window light. Every sampler they finished is a dated, signed, and stubbornly durable record of a place. We find them, photograph them, and write down where they live now &mdash; one decade at a time.</p>
+    </div>
+    <div style="border-top:2px solid #2b211c; padding-top:16px">
+      <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #ddd2bd"><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#5c4d44">Pieces catalogued</span><span style="font-size:19px">248</span></div>
+      <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #ddd2bd"><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#5c4d44">Counties represented</span><span style="font-size:19px">41 of 92</span></div>
+      <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #ddd2bd"><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#5c4d44">Makers known by name</span><span style="font-size:19px">193</span></div>
+      <div style="display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #ddd2bd"><span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#5c4d44">Youngest recorded maker</span><span style="font-size:19px">7 years</span></div>
+      <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; line-height:1.8; color:#7a6a60; margin:16px 0 0">Eleven representative records appear below. Photography, attributions, and dates are provisional and revised as families come forward.</p>
+    </div>
+  </section>
+
+  <section id="timeline" class="iss-timeline-grid" style="display:grid; grid-template-columns:212px 1fr; gap:56px; padding:0 clamp(20px,5vw,56px) 40px; align-items:start">
+
+    <aside class="iss-rail" style="position:sticky; top:132px; padding-top:56px">
+      <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#8f3a2e; margin:0 0 18px">The chronology</p>
+      <div class="iss-rail-list" style="display:flex; flex-direction:column">
+        <sc-for list="{{ railItems }}" as="r" hint-placeholder-count="6">
+          <a href="{{ r.href }}" style="{{ r.style }}">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em">{{ r.years }}</span>
+            <span style="font-size:16px; color:#7a6a60">{{ r.count }}</span>
+          </a>
+        </sc-for>
+      </div>
+      <div style="margin-top:24px; border-top:1px solid #ddd2bd; padding-top:16px">
+        <button onClick="{{ toggleVerses }}" style="{{ verseBtnStyle }}">{{ verseBtnLabel }}</button>
+      </div>
+    </aside>
+
+    <div>
+      <sc-for list="{{ eras }}" as="era" hint-placeholder-count="6">
+        <div id="{{ era.id }}" style="padding:44px 0; border-top:1px solid #ddd2bd; scroll-margin-top:110px">
+          <div style="display:flex; align-items:baseline; gap:20px; flex-wrap:wrap; margin-bottom:14px">
+            <h2 style="font-size:clamp(28px,5vw,44px); font-weight:500; margin:0; letter-spacing:-.015em">{{ era.years }}</h2>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#8f3a2e">{{ era.tag }}</span>
+          </div>
+          <p style="font-size:20px; line-height:1.55; max-width:66ch; color:#4a3c34; margin:0 0 40px; text-wrap:pretty">{{ era.blurb }}</p>
+
+          <div style="display:flex; flex-direction:column; gap:38px">
+            <sc-for list="{{ era.samplers }}" as="s" hint-placeholder-count="2">
+              <article class="iss-article" style="display:grid; grid-template-columns:246px 1fr; gap:34px; align-items:start">
+                <div style="{{ s.plateStyle }}">
+                  <div style="position:absolute; inset:13px; border:1px solid rgba(43,33,28,.13)"></div>
+                  <span style="font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:#8a7a6d; background:#f5f0e6; padding:5px 8px; position:relative; text-align:center">{{ s.plateLabel }}</span>
+                </div>
+                <div>
+                  <div style="display:flex; gap:16px; align-items:baseline; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:#8f3a2e; margin-bottom:8px">
+                    <span>{{ s.accession }}</span>
+                    <span style="color:#7a6a60">{{ s.place }}</span>
+                  </div>
+                  <h3 style="font-size:29px; font-weight:500; margin:0 0 3px; letter-spacing:-.012em">{{ s.title }}</h3>
+                  <p style="margin:0 0 14px; font-size:18px; color:#5c4d44; font-style:italic">{{ s.byline }}</p>
+                  <p style="margin:0 0 16px; font-size:17px; line-height:1.62; max-width:62ch; color:#4a3c34; text-wrap:pretty">{{ s.story }}</p>
+
+                  <sc-if value="{{ showVerses }}" hint-placeholder-val="{{ false }}">
+                    <blockquote style="margin:0 0 16px; padding-left:16px; border-left:2px solid #d8c9ac; font-size:17px; line-height:1.6; color:#6b5b50; font-style:italic; max-width:52ch">{{ s.verse }}</blockquote>
+                  </sc-if>
+
+                  <button onClick="{{ s.onToggle }}" style="{{ s.toggleStyle }}">{{ s.toggleLabel }}</button>
+
+                  <sc-if value="{{ s.open }}" hint-placeholder-val="{{ false }}">
+                    <div style="margin-top:18px; border-top:1px solid #ddd2bd; max-width:640px">
+                      <sc-for list="{{ s.record }}" as="row" hint-placeholder-count="7">
+                        <div class="iss-record-row" style="display:grid; grid-template-columns:180px 1fr; gap:20px; padding:9px 0; border-bottom:1px solid #e5dcc9">
+                          <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#8a7a6d; padding-top:3px">{{ row.k }}</span>
+                          <span style="font-size:16px; line-height:1.5; color:#3a2e27">{{ row.v }}</span>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                </div>
+              </article>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="care" style="padding:clamp(44px,8vw,76px) clamp(20px,5vw,56px); border-top:1px solid #ddd2bd; background:#efe8da">
+    <h2 style="font-size:14px; font-family:'IBM Plex Mono',monospace; font-weight:500; letter-spacing:.16em; text-transform:uppercase; margin:0 0 12px; color:#8f3a2e">Caring for a sampler</h2>
+    <p style="margin:0 0 46px; font-size:22px; max-width:58ch; line-height:1.45; color:#3a2e27; text-wrap:pretty">Most of the damage we see was done by someone trying to help. Four things worth knowing before you touch anything.</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:38px">
+      <div style="border-top:2px solid #2b211c; padding-top:16px">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#8f3a2e; letter-spacing:.12em">01</span>
+        <h3 style="font-size:23px; font-weight:500; margin:8px 0 9px">Get it out of the sun</h3>
+        <p style="margin:0; font-size:16px; line-height:1.62; color:#5c4d44">Light is the one loss you cannot reverse. A sampler on a south wall fades measurably within a decade &mdash; the reds go first, then the greens turn to straw.</p>
+      </div>
+      <div style="border-top:2px solid #2b211c; padding-top:16px">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#8f3a2e; letter-spacing:.12em">02</span>
+        <h3 style="font-size:23px; font-weight:500; margin:8px 0 9px">Never wash it</h3>
+        <p style="margin:0; font-size:16px; line-height:1.62; color:#5c4d44">Silk dyed before 1870 will bleed into linen and never come back out. Surface dust can be lifted with low suction through a screen. That is the whole of home cleaning.</p>
+      </div>
+      <div style="border-top:2px solid #2b211c; padding-top:16px">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#8f3a2e; letter-spacing:.12em">03</span>
+        <h3 style="font-size:23px; font-weight:500; margin:8px 0 9px">Look at the back of the frame</h3>
+        <p style="margin:0; font-size:16px; line-height:1.62; color:#5c4d44">Acidic cardboard, wood backing, and old tape are burning a brown line into the linen right now. A conservator can re-mount on washed cotton for less than a picture framer charges.</p>
+      </div>
+      <div style="border-top:2px solid #2b211c; padding-top:16px">
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#8f3a2e; letter-spacing:.12em">04</span>
+        <h3 style="font-size:23px; font-weight:500; margin:8px 0 9px">Write down what you know</h3>
+        <p style="margin:0; font-size:16px; line-height:1.62; color:#5c4d44">Whose wall it hung on, which aunt carried it west, what the family called it. That paragraph is harder to replace than the cloth, and it dies with whoever remembers it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="submit" class="iss-submit-grid" style="display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; padding:clamp(44px,8vw,80px) clamp(20px,5vw,56px); border-top:1px solid #ddd2bd">
+    <div>
+      <h2 style="font-size:14px; font-family:'IBM Plex Mono',monospace; font-weight:500; letter-spacing:.16em; text-transform:uppercase; margin:0 0 12px; color:#8f3a2e">Submit a piece</h2>
+      <p style="font-size:clamp(22px,4vw,30px); line-height:1.3; margin:0 0 20px; font-weight:500; letter-spacing:-.01em; text-wrap:pretty">If there is a sampler in your family, we would like to know it exists.</p>
+      <p style="font-size:17px; line-height:1.65; color:#4a3c34; margin:0 0 14px">You keep the piece. Always. We ask only to photograph it, take four measurements, and transcribe what it says. A visit runs about ninety minutes, usually at your kitchen table.</p>
+      <p style="font-size:17px; line-height:1.65; color:#4a3c34; margin:0">We do not appraise, and we will politely refuse if you ask us to. If a piece turns out not to be Indiana work, we will tell you what we think it is and where it likely came from.</p>
+    </div>
+    <div style="border:1px solid #ddd2bd; background:#faf6ee; padding:28px clamp(20px,4vw,36px)">
+      <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:26px 0">
+          <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#8f3a2e; margin:0 0 14px">Received</p>
+          <p style="font-size:24px; line-height:1.4; margin:0 0 12px">Thank you &mdash; a volunteer for your county will write to you within about three weeks.</p>
+          <p style="font-size:16px; color:#5c4d44; margin:0 0 20px">Nothing you sent is published without your written permission.</p>
+          <button onClick="{{ resetForm }}" style="{{ ghostBtnStyle }}">Record another piece</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ true }}">
+        <div class="iss-form-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:20px">
+          <label style="display:flex; flex-direction:column; gap:7px">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#7a6a60">Your name</span>
+            <input value="{{ f_name }}" onChange="{{ onName }}" placeholder="Ruth Alderman" style="{{ inputStyle }}" />
+          </label>
+          <label style="display:flex; flex-direction:column; gap:7px">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#7a6a60">County where it is kept</span>
+            <input value="{{ f_county }}" onChange="{{ onCounty }}" placeholder="Tippecanoe" style="{{ inputStyle }}" />
+          </label>
+          <label style="display:flex; flex-direction:column; gap:7px">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#7a6a60">Maker's name, if known</span>
+            <input value="{{ f_maker }}" onChange="{{ onMaker }}" placeholder="&quot;E. J. H.&quot; or unknown" style="{{ inputStyle }}" />
+          </label>
+          <label style="display:flex; flex-direction:column; gap:7px">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#7a6a60">Date stitched on the piece</span>
+            <input value="{{ f_date }}" onChange="{{ onDate }}" placeholder="1843" style="{{ inputStyle }}" />
+          </label>
+          <label style="display:flex; flex-direction:column; gap:7px; grid-column:1 / -1">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#7a6a60">What the family says about it</span>
+            <textarea value="{{ f_story }}" onChange="{{ onStory }}" rows="4" placeholder="Hung in my grandmother's hallway in Delphi. She said it came from her mother's side, who farmed near Pittsburg." style="{{ textareaStyle }}"></textarea>
+          </label>
+          <div style="grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-top:6px">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; line-height:1.7; color:#8a7a6d; max-width:42ch">No photographs needed yet &mdash; we bring the camera and the color card.</span>
+            <button onClick="{{ onSubmit }}" style="{{ submitBtnStyle }}">Send to the Survey</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <section id="about" class="iss-about-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:72px; padding:clamp(44px,8vw,80px) clamp(20px,5vw,56px); background:#2b211c; color:#f0e9dc">
+    <div>
+      <h2 style="font-size:14px; font-family:'IBM Plex Mono',monospace; font-weight:500; letter-spacing:.16em; text-transform:uppercase; margin:0 0 22px; color:#d8a99a">About us</h2>
+      <p style="font-size:clamp(22px,4vw,28px); line-height:1.35; margin:0 0 22px; text-wrap:pretty">We started in a church basement in Vincennes with eleven pieces and a shoebox of index cards.</p>
+      <p style="font-size:17px; line-height:1.68; color:#c4b8ab; margin:0 0 16px">Fifty-two years on, the Survey is still all volunteers &mdash; retired teachers, two conservators, a farmer in Parke County who has driven further for a sampler than any of us. We hold no collection of our own. We keep the register, and we keep it accurate.</p>
+      <p style="font-size:17px; line-height:1.68; color:#c4b8ab; margin:0">About a third of the pieces we have recorded are still in the families that made them. That is the part we are proudest of, and the part most easily lost: cloth survives an estate sale far better than the story attached to it does.</p>
+    </div>
+    <div style="align-self:end">
+      <div class="iss-about-contacts" style="display:grid; grid-template-columns:1fr 1fr; gap:28px 34px; border-top:1px solid #4b3d34; padding-top:24px">
+        <div>
+          <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#8f7a6d; margin:0 0 7px">Correspondence</p>
+          <p style="font-size:17px; line-height:1.5; margin:0; color:#e8dfd1">The Indiana Sampler Survey<br>Box 214, Vincennes, IN 47591</p>
+        </div>
+        <div>
+          <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#8f7a6d; margin:0 0 7px">Reading room</p>
+          <p style="font-size:17px; line-height:1.5; margin:0; color:#e8dfd1">Thursdays, 1&ndash;5 p.m.<br>By appointment otherwise</p>
+        </div>
+        <div>
+          <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#8f7a6d; margin:0 0 7px">Partners</p>
+          <p style="font-size:17px; line-height:1.5; margin:0; color:#e8dfd1">41 county historical societies<br>Indiana State Museum, Textiles</p>
+        </div>
+        <div>
+          <p style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#8f7a6d; margin:0 0 7px">What we don't do</p>
+          <p style="font-size:17px; line-height:1.5; margin:0; color:#e8dfd1">Buy, sell, broker,<br>or appraise. Ever.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="display:flex; justify-content:space-between; gap:10px 32px; flex-wrap:wrap; padding:18px clamp(20px,5vw,56px); background:#2b211c; border-top:1px solid #4b3d34; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:#8f7a6d">
+    <span>Records and photographs are provisional placeholder content</span>
+    <span>Volunteer-maintained since 2026</span>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+const ERAS = [
+  {
+    id: "e1810", years: "1818 \u2013 1829", tag: "Territory into state", count: 2,
+    blurb: "The first pieces we can place come out of Vincennes and the Whitewater valley, stitched on linen woven within a day's walk of where they hung. Thread was scarce enough that girls unpicked mistakes rather than start over \u2014 look closely and you can find the ghosts.",
+    samplers: [
+      {
+        accession: "ISS 001", place: "Knox County \u00b7 Vincennes", year: "1818",
+        title: "The Vincennes Alphabet",
+        byline: "Patience Coldwell, aged fourteen",
+        plateLabel: "sampler photograph \u2014 recto, raking light",
+        story: "The earliest Indiana sampler the Survey has been able to authenticate, finished two years after statehood in a rented room above her father's cooperage. Patience ran out of the blue wool partway through the numerals and finished them in a duller indigo, which is how we know she worked alone rather than under a schoolmistress with a full workbox.",
+        verse: "Patience Coldwell her work in the fourteenth year of her age and the second of the State of Indiana",
+        record: [
+          ["Maker", "Patience Coldwell (1804\u20131871), aged 14"],
+          ["Date stitched", "1818, completed before Michaelmas per family note"],
+          ["County / town", "Knox County \u2014 Vincennes"],
+          ["Dimensions", "13\u00be \u00d7 11\u215b in. (sight), linen ground, 28 threads/in."],
+          ["Condition", "Fair. Overall light fade; two small losses at lower right, stabilized 1998. Original tacking margins survive."],
+          ["Holding institution", "Knox County Historical Society, gift of the Coldwell\u2013Bray family, 1981"],
+          ["Related samplers", "ISS 004 (sister's marking cloth) \u00b7 ISS 019"]
+        ]
+      },
+      {
+        accession: "ISS 007", place: "Wayne County \u00b7 Richmond", year: "1826",
+        title: "Beehive and Rule",
+        byline: "Mary Ann Doty, aged eleven",
+        plateLabel: "sampler photograph \u2014 recto",
+        story: "A Quaker piece in the plainest possible taste: no crowns, no shepherdesses, and a stitched measuring rule beside the beehive to make the point about industry twice. The Doty family carried the design west from a Chester County meeting, and it appears in six Wayne County pieces over the next twenty years.",
+        verse: "Let me be diligent while it is called the day. M. A. Doty, Richmond, 1826",
+        record: [
+          ["Maker", "Mary Ann Doty (1815\u20131899), aged 11"],
+          ["Date stitched", "1826"],
+          ["County / town", "Wayne County \u2014 Richmond"],
+          ["Dimensions", "16\u00bd \u00d7 16\u00bc in., wool on linen"],
+          ["Condition", "Good. Colors unusually strong; never framed under glass until 1954."],
+          ["Holding institution", "Private collection, Wayne County (recorded 2011)"],
+          ["Related samplers", "ISS 022 \u00b7 ISS 041 \u00b7 ISS 058 (same border, later hand)"]
+        ]
+      }
+    ]
+  },
+  {
+    id: "e1830", years: "1830 \u2013 1839", tag: "Canal money", count: 2,
+    blurb: "Wabash and Erie construction brought cash, and cash brought silk. Pieces from this decade are larger, more pictorial, and far more likely to have been worked for a parlor wall than a linen chest \u2014 the sampler stops being a lesson and starts being furniture.",
+    samplers: [
+      {
+        accession: "ISS 034", place: "Dearborn County \u00b7 Aurora", year: "1834",
+        title: "The Cut Vine",
+        byline: "Eliza Jane Hobbs, aged thirteen",
+        plateLabel: "sampler photograph \u2014 detail, broken vine",
+        story: "A mourning piece disguised as a garden. The grapevine border runs unbroken around three sides and then simply stops, mid-leaf, above the initials of a brother who died the winter before. We have found the same deliberate break in eleven Dearborn County pieces and no others in the state.",
+        verse: "Eliza Jane Hobbs \u00b7 aged 13 \u00b7 1834 \u00b7 and one is not",
+        record: [
+          ["Maker", "Eliza Jane Hobbs (1821\u20131907), aged 13"],
+          ["Date stitched", "1834"],
+          ["County / town", "Dearborn County \u2014 Aurora"],
+          ["Dimensions", "21 \u00d7 18\u00be in., silk and wool on linen"],
+          ["Condition", "Poor to fair. Substantial silk loss in the sky; iron-gall staining from an early wood backing, arrested 2004."],
+          ["Holding institution", "Aurora Public Library, on long loan from the Hobbs descendants"],
+          ["Related samplers", "ISS 036 \u00b7 ISS 077 \u00b7 ISS 112 (cut-vine group)"]
+        ]
+      },
+      {
+        accession: "ISS 049", place: "Posey County \u00b7 New Harmony", year: "1838",
+        title: "Two-Door House",
+        byline: "Rosanna Tewkes, aged sixteen",
+        plateLabel: "sampler photograph \u2014 recto",
+        story: "Stitched a decade after the Owen community dissolved, by a girl whose parents stayed on. The house has two front doors and no path to either, an arrangement that appears in fourteen New Harmony pieces and nowhere else \u2014 possibly a memory of communal dwellings, possibly just how the drawing was taught.",
+        verse: "Rosanna Tewkes \u00b7 New Harmony \u00b7 1838 \u00b7 Order is the first law",
+        record: [
+          ["Maker", "Rosanna Tewkes (1822\u20131894), aged 16"],
+          ["Date stitched", "1838"],
+          ["County / town", "Posey County \u2014 New Harmony"],
+          ["Dimensions", "19\u215c \u00d7 22 in., silk on linen, original gilt frame"],
+          ["Condition", "Good. Minor abrasion at frame edge; original glass retained."],
+          ["Holding institution", "Working Men's Institute, New Harmony"],
+          ["Related samplers", "ISS 050 \u00b7 ISS 051 (same schoolroom) \u00b7 ISS 088"]
+        ]
+      }
+    ]
+  },
+  {
+    id: "e1840", years: "1840 \u2013 1859", tag: "The academy years",
+    count: 3,
+    blurb: "The high water mark. Every county seat of any ambition had a female academy, each with its own house style, and for twenty years those styles are consistent enough that we can attribute an unsigned piece to a schoolroom by counting the stitches in its border.",
+    samplers: [
+      {
+        accession: "ISS 061", place: "Montgomery County \u00b7 Crawfordsville", year: "1847",
+        title: "Wabash Chevron",
+        byline: "Louisa Crabb, aged twelve",
+        plateLabel: "sampler photograph \u2014 recto, border detail inset",
+        story: "A textbook product of the Crawfordsville Female Academy: doubled zigzag border, alphabet in three bands, and the schoolmistress's own initials worked small in the lower left as a maker's mark. Louisa later taught the same border to her daughters in Illinois, which is how the Wabash chevron left the state.",
+        verse: "Louisa Crabb \u00b7 her sampler \u00b7 wrought at Crawfordsville in the year 1847 \u00b7 aged 12 years",
+        record: [
+          ["Maker", "Louisa Crabb (1835\u20131921), aged 12"],
+          ["Date stitched", "1847"],
+          ["County / town", "Montgomery County \u2014 Crawfordsville"],
+          ["Dimensions", "17\u00bc \u00d7 14\u00bd in., silk on linen"],
+          ["Condition", "Very good. Conserved and re-mounted 2016; the strongest surviving academy piece in the register."],
+          ["Holding institution", "Indiana State Museum, Textiles (acc. 2016.114)"],
+          ["Related samplers", "ISS 062\u2013067 (Crawfordsville group, seven pieces)"]
+        ]
+      },
+      {
+        accession: "ISS 083", place: "Allen County \u00b7 Fort Wayne", year: "1856",
+        title: "Voelker Darning Sampler",
+        byline: "Christiane Voelker, aged fifteen",
+        plateLabel: "sampler photograph \u2014 recto and verso",
+        story: "Not a picture at all but a technical exercise: nine squares of deliberate damage, each mended in a different pattern, from the Lutheran seminary school on Barr Street. Christiane's German-script monogram sits in the corner. Pieces like this were kept as references and consulted for years, which is why so many survive with pin holes and no frame.",
+        verse: "C. V. \u00b7 1856 \u00b7 Fort Wayne \u00b7 Flei\u00dfige H\u00e4nde",
+        record: [
+          ["Maker", "Christiane Voelker (1841\u20131918), aged 15"],
+          ["Date stitched", "1856"],
+          ["County / town", "Allen County \u2014 Fort Wayne"],
+          ["Dimensions", "12 \u00d7 12 in., cotton on cotton, unframed"],
+          ["Condition", "Good, with heavy handling wear at margins consistent with use as a teaching reference."],
+          ["Holding institution", "Allen County\u2013Fort Wayne Historical Society"],
+          ["Related samplers", "ISS 084 \u00b7 ISS 091 \u00b7 ISS 103 (Barr Street school)"]
+        ]
+      },
+      {
+        accession: "ISS 095", place: "Grant County \u00b7 Weaver Settlement", year: "1859",
+        title: "The Weaver Alphabet",
+        byline: "Hannah Bird, aged seventeen",
+        plateLabel: "sampler photograph \u2014 recto",
+        story: "Worked in the free Black farming settlement at Weaver, two years before the war. Hannah stitched her alphabet twice, once in capitals and once in a careful running script \u2014 unusual, and probably practice for keeping accounts. The piece descended in the family for four generations before anyone outside it knew the settlement had samplers at all.",
+        verse: "Hannah Bird \u00b7 Weaver \u00b7 Grant County \u00b7 1859 \u00b7 Learn while thou may",
+        record: [
+          ["Maker", "Hannah Bird (1842\u20131926), aged 17"],
+          ["Date stitched", "1859"],
+          ["County / town", "Grant County \u2014 Weaver Settlement, near Marion"],
+          ["Dimensions", "15 \u00d7 12\u00be in., cotton on linen"],
+          ["Condition", "Fair. Even overall fade; old fold lines set into the ground from decades in a trunk."],
+          ["Holding institution", "Held by the Bird\u2013Pettiford family; recorded 2019 with permission"],
+          ["Related samplers", "ISS 096 \u00b7 ISS 141 (Weaver Settlement group)"]
+        ]
+      }
+    ]
+  },
+  {
+    id: "e1860", years: "1860 \u2013 1879", tag: "War, wool, and machines",
+    count: 2,
+    blurb: "Sampler making does not stop, but it changes hands: aniline dyes arrive, Berlin wool patterns are sold by the sheet, and the schoolroom exercise becomes a hobby. Colors from this decade are the brightest we record and the least stable.",
+    samplers: [
+      {
+        accession: "ISS 118", place: "Vigo County \u00b7 Terre Haute", year: "1867",
+        title: "Berlin Wool Motto",
+        byline: "Nettie Shreve, aged ten",
+        plateLabel: "sampler photograph \u2014 recto",
+        story: "Bought as a printed pattern at a Wabash Avenue dry-goods store and worked in magenta wool that has since gone the color of weak tea. Nettie was ten and it shows; the tension wanders badly on the left margin. We keep it in the register precisely because it is ordinary \u2014 most late samplers were.",
+        verse: "There is no place like Home \u00b7 N. Shreve \u00b7 1867",
+        record: [
+          ["Maker", "Nettie Shreve (1857\u20131934), aged 10"],
+          ["Date stitched", "1867"],
+          ["County / town", "Vigo County \u2014 Terre Haute"],
+          ["Dimensions", "14\u00bd \u00d7 20 in., aniline-dyed wool on punched paper backing"],
+          ["Condition", "Poor. Severe dye shift; paper ground brittle and cracked along two folds. Not exhibitable."],
+          ["Holding institution", "Vigo County Public Library, Special Collections"],
+          ["Related samplers", "ISS 119 \u00b7 ISS 127"]
+        ]
+      },
+      {
+        accession: "ISS 136", place: "Orange County \u00b7 Paoli", year: "1878",
+        title: "Prather Family Register",
+        byline: "Ida Belle Prather, aged thirteen",
+        plateLabel: "sampler photograph \u2014 recto, inscription detail",
+        story: "A genealogy in thread: eleven births, four deaths, and one marriage, added over six years in three distinct thread lots. The last two entries are in a shakier adult hand \u2014 Ida Belle kept updating it into her twenties, which makes this both a sampler and the only surviving record of two of those children.",
+        verse: "The Family Record of Wm. & Sarah Prather \u00b7 begun by their daughter Ida Belle \u00b7 1878",
+        record: [
+          ["Maker", "Ida Belle Prather (1865\u20131941), aged 13 at commencement"],
+          ["Date stitched", "1878, with additions through 1884"],
+          ["County / town", "Orange County \u2014 Paoli"],
+          ["Dimensions", "22\u00bc \u00d7 17 in., cotton on linen"],
+          ["Condition", "Good. Small water stain at upper left, inactive. Three thread lots visible under magnification."],
+          ["Holding institution", "Orange County Historical Society, bequest 1974"],
+          ["Related samplers", "ISS 137 \u00b7 ISS 188 (later Prather work)"]
+        ]
+      }
+    ]
+  },
+  {
+    id: "e1880", years: "1880 \u2013 1912", tag: "Revival and afterward",
+    count: 2,
+    blurb: "The last chapter is a self-conscious one. Colonial Revival pattern books send Indiana girls back to copying eighteenth-century English designs they had never seen, while plain-dress communities keep stitching the same marking cloths they always had, entirely untouched by the fashion.",
+    samplers: [
+      {
+        accession: "ISS 174", place: "Elkhart County \u00b7 Goshen", year: "1893",
+        title: "Oyler Marking Cloth",
+        byline: "Marguerite Oyler, aged twelve",
+        plateLabel: "sampler photograph \u2014 recto",
+        story: "A Mennonite marking sampler: cross-stitched initials and numerals for labeling household linen, in the same layout girls in this community had used for a century. Nothing about it is decorative, and nothing about it is dated in style. Without the inked note on the back we would have placed it fifty years earlier.",
+        verse: "M O \u00b7 no. 14 \u00b7 Goshen",
+        record: [
+          ["Maker", "Marguerite Oyler (1881\u20131968), aged 12"],
+          ["Date stitched", "1893 (inked verso, in her mother's hand)"],
+          ["County / town", "Elkhart County \u2014 Goshen"],
+          ["Dimensions", "9\u00be \u00d7 8\u00bd in., cotton on cotton"],
+          ["Condition", "Excellent. Laundered in use, never framed, stored flat in a drawer for seventy years."],
+          ["Holding institution", "Mennonite Historical Library, Goshen"],
+          ["Related samplers", "ISS 175\u2013179 (Oyler sequence, six cloths)"]
+        ]
+      },
+      {
+        accession: "ISS 201", place: "Marion County \u00b7 Indianapolis", year: "1912",
+        title: "Colonial Revival Sampler",
+        byline: "Bertha Kling, aged fifteen",
+        plateLabel: "sampler photograph \u2014 recto",
+        story: "Stitched from a magazine pattern advertising itself as \u201cafter an old New England piece,\u201d in a Meridian Street parlor with electric light. Bertha's alphabet is flawless and entirely borrowed. It is the last sampler in our register that a girl made as a matter of course rather than as a revival of something lost.",
+        verse: "Bertha Kling \u00b7 Indianapolis \u00b7 A. D. 1912 \u00b7 after the ancient manner",
+        record: [
+          ["Maker", "Bertha Kling (1897\u20131989), aged 15"],
+          ["Date stitched", "1912"],
+          ["County / town", "Marion County \u2014 Indianapolis"],
+          ["Dimensions", "18 \u00d7 18 in., cotton on even-weave linen"],
+          ["Condition", "Excellent, and frankly less interesting for it. Original mat and label from L. S. Ayres framing department."],
+          ["Holding institution", "Indiana Historical Society, gift of the estate, 1991"],
+          ["Related samplers", "ISS 202 \u00b7 ISS 214 \u00b7 ISS 231 (revival group)"]
+        ]
+      }
+    ]
+  }
+];
+
+const PLATE_BG = ["#e9e0cd", "#e5dcc6", "#ece3d1", "#e2d8c2"];
+
+class Component extends DCLogic {
+  state = { open: {}, showVerses: true, submitted: false, f: { name: "", county: "", maker: "", date: "", story: "" } };
+
+  setF(k, v) { this.setState(s => ({ f: Object.assign({}, s.f, { [k]: v }) })); }
+
+  plate(i, tall) {
+    return "position:relative; display:flex; align-items:center; justify-content:center; padding:22px; aspect-ratio:" +
+      (tall ? "4/5" : "1/1") +
+      "; background:" + PLATE_BG[i % PLATE_BG.length] +
+      "; background-image:repeating-linear-gradient(90deg, rgba(43,33,28,.055) 0 1px, transparent 1px 6px), repeating-linear-gradient(0deg, rgba(43,33,28,.055) 0 1px, transparent 1px 6px); border:1px solid #d5c9b1";
+  }
+
+  renderVals() {
+    const mono = "font-family:'IBM Plex Mono',monospace; letter-spacing:.12em; text-transform:uppercase;";
+    let n = 0;
+    const eras = ERAS.map(era => Object.assign({}, era, {
+      samplers: era.samplers.map(s => {
+        const i = n++;
+        const isOpen = !!this.state.open[s.accession];
+        return Object.assign({}, s, {
+          open: isOpen,
+          plateStyle: this.plate(i, i % 3 !== 1),
+          onToggle: () => this.setState(st => ({ open: Object.assign({}, st.open, { [s.accession]: !st.open[s.accession] }) })),
+          toggleLabel: isOpen ? "Hide catalogue record \u2014" : "Catalogue record +",
+          toggleStyle: mono + " font-size:10px; color:" + (isOpen ? "#2b211c" : "#8f3a2e") +
+            "; background:none; border:0; border-bottom:1px solid " + (isOpen ? "#2b211c" : "#d8c9ac") +
+            "; padding:0 0 4px; cursor:pointer",
+          record: s.record.map(r => ({ k: r[0], v: r[1] }))
+        });
+      })
+    }));
+
+    const railItems = ERAS.map(e => ({
+      href: "#" + e.id,
+      years: e.years,
+      count: e.count + " pieces",
+      style: "display:flex; flex-direction:column; gap:2px; padding:10px 0 10px 14px; border-left:2px solid #ddd2bd; color:#2b211c; text-decoration:none"
+    }));
+
+    const input = "background:#fffdf8; border:1px solid #ddd2bd; padding:10px 12px; font-size:17px; color:#2b211c; outline:none; font-family:'EB Garamond',Georgia,serif";
+
+    return {
+      eras, railItems,
+      showVerses: this.state.showVerses,
+      toggleVerses: () => this.setState(s => ({ showVerses: !s.showVerses })),
+      verseBtnLabel: this.state.showVerses ? "Hide stitched inscriptions" : "Show stitched inscriptions",
+      verseBtnStyle: mono + " font-size:10px; color:#8f3a2e; background:none; border:0; padding:0; cursor:pointer; text-align:left; line-height:1.6",
+      submitted: this.state.submitted,
+      formOpen: !this.state.submitted,
+      f_name: this.state.f.name, f_county: this.state.f.county, f_maker: this.state.f.maker,
+      f_date: this.state.f.date, f_story: this.state.f.story,
+      onName: e => this.setF("name", e.target.value),
+      onCounty: e => this.setF("county", e.target.value),
+      onMaker: e => this.setF("maker", e.target.value),
+      onDate: e => this.setF("date", e.target.value),
+      onStory: e => this.setF("story", e.target.value),
+      onSubmit: () => this.setState({ submitted: true }),
+      resetForm: () => this.setState({ submitted: false, f: { name: "", county: "", maker: "", date: "", story: "" } }),
+      inputStyle: input,
+      textareaStyle: input + "; line-height:1.5; resize:vertical",
+      submitBtnStyle: mono + " font-size:10px; background:#2b211c; color:#f5f0e6; border:0; padding:13px 22px; cursor:pointer",
+      ghostBtnStyle: mono + " font-size:10px; background:none; color:#8f3a2e; border:1px solid #d8c9ac; padding:11px 18px; cursor:pointer"
+    };
+  }
+}
+
+</script>
+</body>
+</html>
